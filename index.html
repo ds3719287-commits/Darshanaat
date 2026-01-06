@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Blood Bank</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #b71c1c;
+      color: white;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: white;
+      padding: 5px;
+      object-fit: cover;
+    }
+
+    nav {
+      background: #7f0000;
+      padding: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+    }
+
+    .stock {
+      font-weight: bold;
+      color: #b71c1c;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: #b71c1c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #7f0000;
+    }
+
+    .request {
+      background: white;
+      margin: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background: #7f0000;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+
+    @media(max-width:600px) {
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Blood Bank Logo" class="logo">
+  <div>
+    <h1>Smart Blood Bank</h1>
+    <p>Donate Blood, Save Lives</p>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Blood Groups</a></li>
+    <li><a href="#requestSection">Request</a></li>
+    <li><a href="#contactInfo">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="container">
+  <div class="card">
+    <img src="https://img.freepik.com/free-vector/blood-type-a-positive_1308-114879.jpg" alt="A+">
+    <h3>A+ Blood</h3>
+    <p class="stock">Available Units: 12</p>
+    <button onclick="requestBlood('A+')">Request</button>
+  </div>
+
+  <div class="card">
+    <img src="https://img.freepik.com/free-vector/blood-type-b-positive_1308-114878.jpg" alt="B+">
+    <h3>B+ Blood</h3>
+    <p class="stock">Available Units: 8</p>
+    <button onclick="requestBlood('B+')">Request</button>
+  </div>
+
+  <div class="card">
+    <img src="https://img.freepik.com/free-vector/blood-type-o-positive_1308-114880.jpg" alt="O+">
+    <h3>O+ Blood</h3>
+    <p class="stock">Available Units: 15</p>
+    <button onclick="requestBlood('O+')">Request</button>
+  </div>
+
+  <div class="card">
+    <img src="https://img.freepik.com/free-vector/blood-type-ab-positive_1308-114877.jpg" alt="AB+">
+    <h3>AB+ Blood</h3>
+    <p class="stock">Available Units: 5</p>
+    <button onclick="requestBlood('AB+')">Request</button>
+  </div>
+
+  <div class="card">
+    <img src="https://img.freepik.com/free-vector/blood-type-o-negative_1308-114881.jpg" alt="O-">
+    <h3>O- Blood</h3>
+    <p class="stock">Available Units: 6</p>
+    <button onclick="requestBlood('O-')">Request</button>
+  </div>
+</section>
+
+<section id="requestSection" class="request">
+  <h2>Blood Request</h2>
+  <p id="requestMessage">No blood requested yet.</p>
+</section>
+
+<section id="contactInfo" class="request">
+  <h2>Contact Information</h2>
+  <p><strong>Email:</strong> darshanbloodbank@gmail.com</p>
+  <p><strong>Mobile:</strong> 9380589394</p>
+  <p><strong>Location:</strong> Bengaluru, Karnataka</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Smart Blood Bank | AAT1 Web Technologies</p>
+</footer>
+
+<script>
+  function requestBlood(group) {
+    document.getElementById("requestMessage").innerText =
+      "Blood request submitted successfully for Blood Group " + group;
+    alert("Your request for " + group + " blood has been received!");
+  }
+</script>
+
+</body>
+</html>
